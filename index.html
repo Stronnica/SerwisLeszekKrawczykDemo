@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serwis Samochodowy Leszek Krawczyk — busy i auta dostawcze, Łódź od 2001</title>
+<meta name="description" content="Serwis busów i aut dostawczych w Łodzi od 2001 roku. Naprawy Iveco Daily, Ducato, Boxer, Jumper, Master. Diesel, poduszki pneumatyczne do kamperów i busów, obsługa firm i flot.">
+<style>
+  :root{
+    --bg:#16181b;
+    --bg-2:#1c1f23;
+    --panel:#212529;
+    --panel-2:#262b30;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.14);
+    --ink:#f4f5f6;
+    --muted:#a4abb3;
+    --faint:#727a83;
+    --yellow:#f5c518;
+    --yellow-2:#ffd83d;
+    --steel:#333a41;
+    --shadow:0 24px 50px -24px rgba(0,0,0,.85);
+    --cond:"Arial Narrow","Roboto Condensed",Arial,system-ui,sans-serif;
+    --sans:"Helvetica Neue",Arial,"Segoe UI",system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{margin:0;line-height:1;text-transform:uppercase;font-weight:800;letter-spacing:.01em}
+  h1,h2{font-family:var(--cond);font-stretch:condensed;letter-spacing:.02em}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  section{padding:clamp(56px,7.5vw,100px) 0;position:relative}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--yellow);font-weight:700}
+  .lead{color:var(--muted);font-size:clamp(1rem,1.5vw,1.14rem)}
+
+  /* hazard stripe */
+  .hazard{height:8px;width:100%;
+    background:repeating-linear-gradient(45deg,var(--yellow) 0 22px,#16181b 22px 44px);}
+
+  /* ---------- NAV ---------- */
+  header.nav{position:sticky;top:0;z-index:60;background:rgba(22,24,27,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--cond);font-weight:800;font-size:1.5rem;text-transform:uppercase;letter-spacing:.02em;line-height:.95}
+  .brand .tag{background:var(--yellow);color:#16181b;font-family:var(--mono);font-weight:800;font-size:12px;padding:3px 7px;border-radius:2px;letter-spacing:0}
+  .brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);font-weight:400;margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:13px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em;
+    padding:13px 22px;border-radius:3px;border:2px solid var(--yellow);background:var(--yellow);color:#16181b;transition:transform .15s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn.ghost:hover{border-color:var(--yellow);color:var(--yellow)}
+  .nav .btn{padding:10px 18px;font-size:13px}
+  @media(max-width:900px){.nav-links a:not(.btn){display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;background:var(--bg)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:46px 46px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 90%);mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+  .hero-inner{position:relative;padding:clamp(52px,8vw,96px) 0}
+  .hero .kick{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:2px;padding:8px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hero .kick b{color:var(--yellow)}
+  .hero h1{font-size:clamp(2.7rem,8vw,6rem);margin:.28em 0 .3em;max-width:16ch}
+  .hero h1 .y{color:var(--yellow)}
+  .hero .sub{max-width:56ch}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .hero-phones{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .phone-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:3px;padding:12px 18px;font-family:var(--mono);font-size:1.05rem;font-weight:700;transition:border-color .2s,color .2s}
+  .phone-chip:hover{border-color:var(--yellow);color:var(--yellow)}
+  .phone-chip small{font-family:var(--sans);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .hero-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:52px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .hero-strip div{padding:20px 22px;border-right:1px solid var(--line);background:rgba(33,37,41,.5)}
+  .hero-strip div:last-child{border-right:0}
+  .hero-strip .k{font-family:var(--cond);font-size:2.1rem;font-weight:800;color:var(--yellow);line-height:1}
+  .hero-strip .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+  @media(max-width:720px){.hero-strip{grid-template-columns:1fr 1fr}.hero-strip div:nth-child(2){border-right:0}}
+
+  /* ---------- TICKER ---------- */
+  .ticker{background:var(--yellow);overflow:hidden}
+  .ticker-track{display:flex;white-space:nowrap;animation:slide 28s linear infinite;width:max-content}
+  .ticker span{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:1.15rem;letter-spacing:.03em;color:#16181b;padding:12px 30px;display:inline-flex;align-items:center;gap:30px}
+  .ticker span::after{content:"●";font-size:8px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- SPECJALIZACJE ---------- */
+  .sec-head{max-width:62ch;margin-bottom:42px}
+  .sec-head h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.3em 0 .28em}
+  .spec2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .spec-card{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--bg-2));border-radius:6px;padding:34px 30px;position:relative;overflow:hidden}
+  .spec-card .num{position:absolute;right:20px;top:8px;font-family:var(--cond);font-weight:800;font-size:6rem;color:rgba(245,197,24,.1);line-height:1}
+  .spec-card .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--yellow);color:#16181b;padding:4px 10px;border-radius:2px}
+  .spec-card h3{font-family:var(--cond);font-size:2rem;margin:16px 0 10px;position:relative}
+  .spec-card p{color:var(--muted);margin:0 0 16px;position:relative}
+  .spec-card ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+  .spec-card ul li{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-radius:3px;padding:6px 11px;color:var(--ink)}
+  @media(max-width:820px){.spec2{grid-template-columns:1fr}}
+
+  /* ---------- PODUSZKI (feature) ---------- */
+  .airbag{background:var(--bg-2);border-block:1px solid var(--line)}
+  .airbag-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,60px);align-items:center}
+  .airbag h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.3em 0 .4em}
+  .airbag .tagline{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16181b;background:var(--yellow);padding:5px 12px;border-radius:2px}
+  .airbag p{color:var(--muted)}
+  .airbag p strong{color:var(--ink)}
+  .bene{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+  .bene li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;border-left:3px solid var(--yellow);padding:8px 0 8px 18px;background:rgba(245,197,24,.04)}
+  .bene h4{margin:0;font-size:1.05rem;text-transform:none;font-weight:700}
+  .bene p{margin:2px 0 0;font-size:.92rem}
+  /* suspension visual */
+  .susp{border:1px solid var(--line);border-radius:8px;background:linear-gradient(160deg,#1b1e22,#141619);box-shadow:var(--shadow);padding:30px;position:relative;overflow:hidden}
+  .susp .cap{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+  .susp .rig{display:flex;flex-direction:column;align-items:center;gap:0}
+  .susp .chassis{width:100%;height:16px;background:var(--steel);border-radius:3px}
+  .susp .bellows{width:78px;height:64px;margin:6px 0;position:relative;
+    background:repeating-linear-gradient(180deg,#3a4147 0 8px,#2a3035 8px 16px);border-radius:12px;border:1px solid var(--line-2);
+    box-shadow:inset 0 0 20px rgba(0,0,0,.4);animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{height:64px}50%{height:52px}}
+  .susp .axle{width:100%;height:14px;background:var(--steel);border-radius:3px}
+  .susp .load{font-family:var(--cond);font-weight:800;font-size:1.4rem;color:var(--yellow);text-align:center;margin-top:18px}
+  .susp .load span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-top:4px}
+  @media(max-width:820px){.airbag-grid{grid-template-columns:1fr}}
+
+  /* ---------- ZAKRES USLUG ---------- */
+  .grid-serv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .uslu{border:1px solid var(--line);background:var(--panel);border-radius:5px;padding:24px;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s,transform .2s}
+  .uslu:hover{border-color:var(--yellow);transform:translateY(-3px)}
+  .uslu .n{font-family:var(--mono);font-size:12px;color:var(--yellow);font-weight:700;padding-top:3px}
+  .uslu h3{font-size:1.15rem;text-transform:none;margin:0 0 4px;font-family:var(--sans)}
+  .uslu p{margin:0;color:var(--muted);font-size:.92rem}
+  @media(max-width:820px){.grid-serv{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.grid-serv{grid-template-columns:1fr}}
+
+  /* ---------- DLACZEGO ---------- */
+  .why{background:var(--bg-2);border-block:1px solid var(--line)}
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,60px);align-items:center}
+  .why h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:.3em 0 .4em}
+  .why p.big{color:var(--muted);font-size:1.1rem}
+  .why p.big strong{color:var(--ink)}
+  .why-points{list-style:none;padding:0;margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .why-points li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line)}
+  .why-points .no{font-family:var(--cond);font-weight:800;font-size:2rem;color:var(--yellow);line-height:1}
+  .why-points h3{font-size:1.25rem;text-transform:none;margin:0 0 4px}
+  .why-points p{margin:0;color:var(--muted);font-size:.95rem}
+  @media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+
+  /* ---------- OPINIE ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  .review{border:1px solid var(--line);border-radius:6px;padding:26px 24px;background:var(--panel);position:relative}
+  .review .stars{color:var(--yellow);letter-spacing:2px}
+  .review p{font-size:1.05rem;margin:14px 0 18px}
+  .review .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .review .who b{color:var(--yellow);font-weight:400}
+  @media(max-width:820px){.reviews{grid-template-columns:1fr}}
+  .rev-note{margin-top:20px;font-size:.85rem;color:var(--faint);font-style:italic}
+
+  /* ---------- KONTAKT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,56px)}
+  .contact h2{font-size:clamp(2.1rem,5vw,3.5rem);margin-bottom:.4em}
+  .info-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+  .info-list li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .info-list .lab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);padding-top:4px}
+  .info-list .val{font-size:1.05rem}
+  .info-list .val a{border-bottom:1px solid transparent;transition:border-color .2s}
+  .info-list .val a:hover{border-color:var(--yellow)}
+  .call-big{margin-top:20px;display:grid;gap:10px}
+  .call-big a{display:flex;justify-content:space-between;align-items:center;gap:14px;border:2px solid var(--yellow);border-radius:4px;padding:16px 20px;font-family:var(--mono);font-size:1.25rem;font-weight:700;transition:background .2s,color .2s}
+  .call-big a:hover{background:var(--yellow);color:#16181b}
+  .call-big a small{font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .call-big a:hover small{color:#16181b}
+  .map-card{border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative;min-height:340px;background:linear-gradient(160deg,#1b1e22,#141619);display:flex;flex-direction:column;justify-content:space-between}
+  .map-card .grid-lines{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(0deg,transparent 0 40px,rgba(255,255,255,.05) 40px 41px),repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.05) 40px 41px)}
+  .map-card .diag-road{position:absolute;inset:0;opacity:.5;background:linear-gradient(58deg,transparent 46%,rgba(245,197,24,.35) 46% 47%,transparent 47%)}
+  .map-card .pin{position:relative;margin:auto;text-align:center}
+  .map-card .pin .dotmark{width:16px;height:16px;border-radius:50%;background:var(--yellow);margin:0 auto 10px;box-shadow:0 0 0 6px rgba(245,197,24,.25),0 0 0 13px rgba(245,197,24,.12)}
+  .map-card .pin b{font-family:var(--cond);font-size:1.5rem}
+  .map-card .pin span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+  .map-card .foot{position:relative;padding:16px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+
+  /* ---------- CTA ---------- */
+  .cta{text-align:center;background:var(--yellow);color:#16181b}
+  .cta h2{font-size:clamp(2.1rem,5.5vw,3.6rem)}
+  .cta p{max-width:52ch;margin:14px auto 28px;color:#2a2c2e;font-weight:500}
+  .cta .btn{background:#16181b;color:var(--yellow);border-color:#16181b}
+  .cta .btn:hover{background:#000}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{padding:50px 0 40px;background:var(--bg-2);border-top:1px solid var(--line)}
+  .foot-grid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .foot-brand{font-family:var(--cond);font-weight:800;font-size:1.5rem;text-transform:uppercase}
+  .foot-col p{color:var(--faint);font-size:.9rem;margin:.3em 0}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-col .h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+  .credit{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body id="top">
+<div class="hazard" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="tag">SK</span>
+      <span>Serwis Krawczyk<small>Busy · Dostawcze · Diesel · od 2001</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#specjalizacje">Specjalizacje</a>
+      <a href="#poduszki">Poduszki pneumatyczne</a>
+      <a href="#uslugi">Usługi</a>
+      <a href="#dlaczego">Dlaczego my</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="btn" href="tel:+48691524034">Zadzwoń</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner reveal">
+    <span class="kick">Teofilowska 62/64 · Łódź · <b>od 2001 roku</b></span>
+    <h1>Serwis <span class="y">busów</span> i aut dostawczych w Łodzi.</h1>
+    <p class="lead sub">Ponad 20 lat naprawiamy dostawczaki i busy — Iveco Daily, Ducato, Boxer, Jumper, Master. Solidnie, uczciwie i tak, żeby auto jak najszybciej wróciło do pracy. Firmy i floty powierzają nam swoje pojazdy od dwóch dekad.</p>
+    <div class="hero-cta">
+      <a class="btn" href="tel:+48691524034">Zadzwoń i umów →</a>
+      <a class="btn ghost" href="#poduszki">Poduszki pneumatyczne</a>
+    </div>
+    <div class="hero-phones">
+      <a class="phone-chip" href="tel:+48691524034">691 524 034 <small>Komórka</small></a>
+      <a class="phone-chip" href="tel:+48426505866">42 650 58 66 <small>Stacjonarny</small></a>
+    </div>
+    <div class="hero-strip">
+      <div><div class="k">2001</div><div class="l">Na rynku od</div></div>
+      <div><div class="k">20+ lat</div><div class="l">Doświadczenia</div></div>
+      <div><div class="k">Busy</div><div class="l">Nasza specjalność</div></div>
+      <div><div class="k">Floty</div><div class="l">Obsługa firm</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Iveco Daily</span><span>Fiat Ducato</span><span>Peugeot Boxer</span><span>Citroën Jumper</span><span>Renault Master</span><span>Diesel serwis</span><span>Poduszki pneumatyczne</span>
+    <span>Iveco Daily</span><span>Fiat Ducato</span><span>Peugeot Boxer</span><span>Citroën Jumper</span><span>Renault Master</span><span>Diesel serwis</span><span>Poduszki pneumatyczne</span>
+  </div>
+</div>
+
+<!-- SPECJALIZACJE -->
+<section id="specjalizacje">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Dwie specjalizacje</span>
+      <h2>W czym jesteśmy najlepsi</h2>
+      <p class="lead">Nie robimy wszystkiego po trochu. Skupiamy się na tym, co znamy najlepiej — pojazdach dostawczych i zawieszeniach pneumatycznych.</p>
+    </div>
+    <div class="spec2">
+      <div class="spec-card reveal">
+        <div class="num">01</div>
+        <span class="badge">Auta dostawcze i busy</span>
+        <h3>Naprawy dostawczaków</h3>
+        <p>Kompleksowy serwis pojazdów dostawczych i busów — od bieżących napraw po poważne usterki silnika. Diesel serwis i obsługa firm oraz flot, które nie mogą sobie pozwolić na długi przestój.</p>
+        <ul>
+          <li>Iveco Daily</li><li>Fiat Ducato</li><li>Peugeot Boxer</li><li>Citroën Jumper</li><li>Renault Master</li><li>Diesel serwis</li><li>Floty firmowe</li>
+        </ul>
+      </div>
+      <div class="spec-card reveal">
+        <div class="num">02</div>
+        <span class="badge">Usługa unikalna</span>
+        <h3>Poduszki pneumatyczne</h3>
+        <p>Montaż zawieszeń pneumatycznych do kamperów i busów — poprawiają komfort jazdy i zwiększają nośność tylnej osi. Niewielu w regionie robi to na tym poziomie.</p>
+        <ul>
+          <li>Kampery</li><li>Busy</li><li>Większa nośność</li><li>Lepszy komfort</li><li>Montaż i regulacja</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODUSZKI FEATURE -->
+<section class="airbag" id="poduszki">
+  <div class="wrap airbag-grid">
+    <div class="reveal">
+      <span class="tagline">Nasza wyróżniająca usługa</span>
+      <h2>Poduszki pneumatyczne<br>do kamperów i busów</h2>
+      <p class="lead">Obciążony kamper czy bus „siada” na tylnej osi — cierpi komfort, prowadzenie i światła oślepiają innych. <strong>Dodatkowe poduszki pneumatyczne</strong> podnoszą tył pojazdu, stabilizują go pod ładunkiem i pozwalają dopasować sztywność do aktualnego obciążenia.</p>
+      <ul class="bene">
+        <li><span></span><div><h4>Większa nośność tylnej osi</h4><p>Pojazd pewnie trzyma poziom nawet w pełni załadowany — bez „przysiadania”.</p></div></li>
+        <li><span></span><div><h4>Wyższy komfort jazdy</h4><p>Mniej bujania i przebić na nierównościach — spokojniejsza jazda na długich trasach.</p></div></li>
+        <li><span></span><div><h4>Lepsza stabilność i prowadzenie</h4><p>Równiejsza praca zawieszenia poprawia panowanie nad rozłożystym kamperem czy busem.</p></div></li>
+        <li><span></span><div><h4>Fachowy montaż i regulacja</h4><p>Dobór, montaż i ustawienie zestawu pod konkretny model i sposób użytkowania.</p></div></li>
+      </ul>
+      <a class="btn" href="tel:+48691524034" style="margin-top:26px">Zapytaj o montaż · 691 524 034</a>
+    </div>
+    <div class="reveal susp" aria-hidden="true">
+      <div class="cap">Schemat · zawieszenie pneumatyczne</div>
+      <div class="rig">
+        <div class="chassis"></div>
+        <div class="bellows"></div>
+        <div class="axle"></div>
+      </div>
+      <div class="load">Ładunek stabilny<span>poziom utrzymany pod obciążeniem</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAKRES USLUG -->
+<section id="uslugi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pełen zakres</span>
+      <h2>Co jeszcze robimy</h2>
+      <p class="lead">Oprócz dwóch głównych specjalizacji prowadzimy kompletny serwis mechaniczny — także aut osobowych.</p>
+    </div>
+    <div class="grid-serv">
+      <div class="uslu reveal"><span class="n">01</span><div><h3>Mechanika osobowych</h3><p>Bieżące naprawy i serwis aut osobowych — zawieszenie, hamulce, rozrząd, wydech.</p></div></div>
+      <div class="uslu reveal"><span class="n">02</span><div><h3>Elektromechanika</h3><p>Diagnostyka i naprawa instalacji elektrycznej, rozruchu, ładowania i osprzętu.</p></div></div>
+      <div class="uslu reveal"><span class="n">03</span><div><h3>Diagnostyka komputerowa</h3><p>Odczyt błędów i testy podzespołów — trafna diagnoza zamiast wymiany „na oko”.</p></div></div>
+      <div class="uslu reveal"><span class="n">04</span><div><h3>Serwis klimatyzacji</h3><p>Odgrzybianie, kontrola szczelności i nabijanie układu — chłód latem, komfort zimą.</p></div></div>
+      <div class="uslu reveal"><span class="n">05</span><div><h3>Naprawy główne i remonty</h3><p>Poważniejsze prace przy silnikach i podzespołach — remonty przywracające sprawność.</p></div></div>
+      <div class="uslu reveal"><span class="n">06</span><div><h3>Diesel serwis</h3><p>Serwis jednostek wysokoprężnych — codzienna praca dostawczaków i busów.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO -->
+<section class="why" id="dlaczego">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <span class="eyebrow">Dlaczego my</span>
+      <h2>Solidność<br>starej szkoły.</h2>
+      <p class="big">Warsztat na rynku od <strong>2001 roku</strong>. Przez ponad dwie dekady zbudowaliśmy renomę na jednym: robimy rzetelnie i liczymy uczciwie. Dlatego firmy i floty wracają do nas ze swoimi dostawczakami rok po roku.</p>
+      <p class="big">Bez naciągania, bez zbędnych wymian. Porządna robota za uczciwe pieniądze — po prostu.</p>
+    </div>
+    <div class="reveal">
+      <ul class="why-points">
+        <li><span class="no">20+</span><div><h3>Ponad 20 lat doświadczenia</h3><p>Od 2001 roku na rynku — dziesiątki tysięcy przejrzanych i naprawionych pojazdów.</p></div></li>
+        <li><span class="no">✓</span><div><h3>Uczciwe ceny i rzetelna wycena</h3><p>Płacisz za realnie wykonaną pracę. Powiemy wprost, co trzeba zrobić, a co może poczekać.</p></div></li>
+        <li><span class="no">⛟</span><div><h3>Obsługa firm i flot</h3><p>Rozumiemy, że stojący bus to stracone pieniądze — działamy sprawnie i konkretnie.</p></div></li>
+        <li><span class="no">★</span><div><h3>Porządni goście na poziomie</h3><p>Fachowość starej szkoły i podejście, przez które klienci polecają nas dalej.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section id="opinie">
+  <div class="wrap">
+    <span class="eyebrow reveal">Opinie klientów</span>
+    <h2 class="reveal" style="font-size:clamp(2.1rem,5vw,3.5rem);margin-top:.3em">Co mówią o warsztacie</h2>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>„Porządni goście na poziomie. Robota zrobiona solidnie, a rachunek uczciwy — dokładnie tak, jak być powinno.”</p><div class="who"><b>Klient Google</b> · serwis busa</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>„Warsztat starej szkoły — fachowość i konkret. Firmowe dostawczaki serwisuję tu od lat i nigdy się nie zawiodłem.”</p><div class="who"><b>Klient Google</b> · flota firmowa</div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>„Uczciwe ceny i szeroki zakres — od diesla po instalacje gazowe. Polecam każdemu, kto szuka rzetelnego mechanika.”</p><div class="who"><b>Klient Google</b> · naprawa i LPG</div></div>
+    </div>
+    <p class="rev-note">* Wypowiedzi sparafrazowane, oddające klimat rzeczywistych opinii. W wersji finalnej podepniemy zweryfikowane recenzje z profilu warsztatu.</p>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact" id="kontakt">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Zadzwoń i umów termin</h2>
+      <p class="lead">Najszybciej telefonicznie — ustalimy zakres, orientacyjny koszt i termin przyjęcia pojazdu.</p>
+      <ul class="info-list">
+        <li><span class="lab">Adres</span><span class="val">ul. Teofilowska 62/64<br>91-203 Łódź (Teofilów / Bałuty)</span></li>
+        <li><span class="lab">Specjalizacja</span><span class="val">Busy, auta dostawcze, poduszki pneumatyczne</span></li>
+      </ul>
+      <div class="call-big">
+        <a href="tel:+48691524034">691 524 034 <small>Komórka</small></a>
+        <a href="tel:+48426505866">42 650 58 66 <small>Stacjonarny</small></a>
+      </div>
+    </div>
+    <div class="reveal map-card" aria-hidden="true">
+      <div class="grid-lines"></div>
+      <div class="diag-road"></div>
+      <div class="pin">
+        <div class="dotmark"></div>
+        <b>Serwis Krawczyk</b>
+        <span>Teofilowska 62/64 · Łódź</span>
+      </div>
+      <div class="foot">
+        <span>Teofilów / Bałuty</span>
+        <span>Mapa poglądowa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2 class="reveal">Twój bus wróci do pracy szybciej.</h2>
+    <p class="reveal">Zadzwoń, opisz usterkę i umów termin w warsztacie, któremu firmy ufają od 2001 roku.</p>
+    <a class="btn reveal" href="tel:+48691524034">Zadzwoń · 691 524 034 →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">Serwis Samochodowy<br>Leszek Krawczyk</div>
+        <p style="margin-top:10px">Busy · auta dostawcze · diesel</p>
+        <p>Łódź-Teofilów · od 2001 roku</p>
+      </div>
+      <div class="foot-col">
+        <p class="h">Warsztat</p>
+        <p>ul. Teofilowska 62/64, 91-203 Łódź</p>
+        <p><a href="tel:+48691524034">691 524 034</a></p>
+        <p><a href="tel:+48426505866">42 650 58 66</a></p>
+      </div>
+      <div class="foot-col">
+        <p class="h">Nawigacja</p>
+        <p><a href="#specjalizacje">Specjalizacje</a></p>
+        <p><a href="#poduszki">Poduszki pneumatyczne</a></p>
+        <p><a href="#uslugi">Usługi</a></p>
+        <p><a href="#kontakt">Kontakt</a></p>
+      </div>
+    </div>
+    <div class="credit">
+      <span>© 2026 Serwis Samochodowy Leszek Krawczyk</span>
+      <span>Projekt: Stronnica — szkic propozycji</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
